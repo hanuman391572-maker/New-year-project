@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cheers to 2027 - Lucky Kumar</title>
+    <style>
+        body {
+            background-color: #12122b;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* 1. Card ka hawa mein float (tairne) wala animation */
+        @keyframes floatCard {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 2. Heading ka color change aur zoom animation */
+        @keyframes titleAnim {
+            0% { color: #ff4da6; transform: scale(1); }
+            50% { color: #ffdd00; transform: scale(1.07); }
+            100% { color: #ff4da6; transform: scale(1); }
+        }
+
+        /* 3. Text change hone par fade-in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0px); }
+        }
+
+        /* 4. Upar se girte hue emojis ka animation */
+        @keyframes fallEmoji {
+            0% { top: -50px; opacity: 1; }
+            100% { top: 100vh; opacity: 0; }
+        }
+
+        .card {
+            background-color: #1f1f47;
+            width: 340px;
+            margin: 100px auto;
+            padding: 30px 25px;
+            border: 3px solid #ff4da6;
+            border-radius: 20px;
+            box-shadow: 0px 0px 25px #ff4da6;
+            animation: floatCard 3s infinite ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            animation: titleAnim 2.5s infinite;
+        }
+
+        .wish-text {
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 90px;
+            color: #f0f0f0;
+            animation: fadeIn 0.6s ease;
+        }
+
+        button {
+            background-color: #ff4da6;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffdd00;
+            color: #12122b;
+            transform: scale(1.1);
+        }
+
+        /* Last mein naam dikhane ke liye style */
+        .sender-name {
+            margin-top: 25px;
+            padding-top: 12px;
+            border-top: 1px dashed #ff4da6;
+            font-size: 17px;
+            font-weight: bold;
+            color: #ffdd00;
+            letter-spacing: 1px;
+        }
+
+        /* Background falling emojis */
+        .emoji {
+            position: absolute;
+            font-size: 26px;
+            animation: fallEmoji 4.5s linear infinite;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background mein girte hue emojis -->
+    <div class="emoji" style="left: 12%; animation-delay: 0s;">✨</div>
+    <div class="emoji" style="left: 28%; animation-delay: 1.5s;">🥂</div>
+    <div class="emoji" style="left: 48%; animation-delay: 0.7s;">🎉</div>
+    <div class="emoji" style="left: 68%; animation-delay: 2.2s;">💖</div>
+    <div class="emoji" style="left: 85%; animation-delay: 1.1s;">🌟</div>
+
+    <!-- Main Card -->
+    <div class="card">
+        <h1>✨ Welcome 2027! ✨</h1>
+        
+        <p id="wish" class="wish-text">
+            Wishing you 365 days of good vibes, zero drama, and endless reasons to smile! 🥂
+        </p>
+
+        <button onclick="nextWish()">Tap for Next Line 👉</button>
+
+        <!-- Aapka naam last mein -->
+        <div class="sender-name">
+            Best Wishes,<br>
+            ~ Lucky Kumar ✨
+        </div>
+    </div>
+
+    <script>
+        var lines = [
+            "Wishing you 365 days of good vibes, zero drama, and endless reasons to smile! 🥂",
+            "May your coffee be strong, your eyeliner be even, and your bank account grow fast in 2027! ☕✨",
+            "Another year of us laughing at our own jokes and surviving life's chaos together. Stay iconic! 💃",
+            "Sending you a year full of glowing skin, spontaneous trips, and people who appreciate your magic. 🌟",
+            "New year, same crazy you! May 2027 give you extra patience for dealing with me. 😂❤️"
+        ];
+
+        var index = 0;
+
+        function nextWish() {
+            index = index + 1;
+            if (index >= lines.length) {
+                index = 0;
+            }
+
+            var wishElement = document.getElementById("wish");
+            wishElement.innerHTML = lines[index];
+
+            // Har click par text animation dobara chalane ke liye
+            wishElement.style.animation = "none";
+            wishElement.offsetHeight; // Reset trigger
+            wishElement.style.animation = "fadeIn 0.6s ease";
+        }
+    </script>
+
+</body>
+</html>
